@@ -1,0 +1,3 @@
+# Cold-climate performance
+
+Cold-climate heat pumps are designed to keep heating capacity at low outdoor temperatures. Older air-source models lost capacity quickly in deep cold, which is why they were often paired with a furnace. Modern inverter-driven compressors vary their speed and maintain output better as temperatures fall. Even so, every air-source system has a balance point where auxiliary heat is needed to meet the building load. Sizing for the coldest expected week, rather than the average winter day, prevents comfort problems. Performance data at specific outdoor temperatures matters more than a single headline rating when comparing models for a cold region.

@@ -1,0 +1,3 @@
+# Installation costs and upfront cost
+
+Installation cost is the main barrier for many households considering a heat pump. Air-source systems cost less to install than ground-source systems, which need buried loops or boreholes. Ductwork changes, electrical panel upgrades, and backup heat can add significantly to the upfront cost. Incentive programs in some regions reduce the purchase price, but eligibility rules and amounts change over time. Comparing quotes on the same scope, including electrical work and commissioning, avoids misleading price differences. The cheapest installation is not always the best value if sizing or placement is poor.

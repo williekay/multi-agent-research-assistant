@@ -1,0 +1,3 @@
+# Heat pumps: an overview
+
+A heat pump moves heat from one place to another instead of generating heat by burning fuel. In winter it extracts heat from outdoor air or the ground and delivers it indoors, and in summer the cycle reverses to provide cooling. Because it moves heat rather than creating it, a heat pump can deliver more heat energy than the electrical energy it consumes. The main types are air-source, ground-source, and water-source systems. Air-source models are the most common in homes because they are simpler and cheaper to install. A heat pump system usually includes an outdoor unit, an indoor air handler or wall units, and a refrigerant circuit connecting them.

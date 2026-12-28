@@ -1,0 +1,3 @@
+# Electricity grid impact
+
+Widespread heat pump adoption increases winter electricity demand, especially during cold snaps. Grid operators plan for peak load, so the coldest-hour demand matters more than average consumption. Demand flexibility, such as preheating buildings and using thermal storage, can shift load away from peaks. Weatherization reduces both total energy use and peak demand in electrified heating. In regions where winter peaks already strain the grid, coordinated planning between utilities and installers matters. The grid impact is a planning challenge rather than a reason the technology cannot scale.

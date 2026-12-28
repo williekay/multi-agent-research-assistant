@@ -1,0 +1,3 @@
+# Sizing and installation practice
+
+Good practice starts with a heat-loss calculation for the building rather than a rule of thumb. Oversized equipment short-cycles, which wastes energy and wears components, while undersized equipment cannot hold temperature in cold weather. Outdoor units need clearance for airflow and a mounting position that keeps them clear of snow accumulation. Refrigerant line length and insulation affect both capacity and efficiency. Commissioning should verify airflow, refrigerant charge, controls, and defrost operation before handover. Documented commissioning results make later maintenance and troubleshooting much easier.

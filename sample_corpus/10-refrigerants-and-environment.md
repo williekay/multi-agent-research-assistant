@@ -1,0 +1,3 @@
+# Refrigerants and environmental impact
+
+Refrigerant choice affects the climate impact of a heat pump if the gas leaks. Older refrigerants had high global warming potential, and newer blends and natural refrigerants aim to reduce that risk. Tight installation practice, pressure testing, and leak repair limit refrigerant loss over the system life. The largest environmental benefit usually comes from displacing fossil fuel heating with increasingly clean electricity. End-of-life recovery of refrigerant prevents a final release when equipment is retired. Environmental results depend on the electricity mix, leakage rates, and the system being replaced.

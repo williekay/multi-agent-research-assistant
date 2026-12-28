@@ -1,0 +1,3 @@
+# How a heat pump works
+
+The refrigeration cycle is the core of how a heat pump works. A compressor circulates refrigerant through an evaporator coil, where it absorbs heat, and a condenser coil, where it releases heat. An expansion valve drops the refrigerant pressure and temperature so the cycle can repeat. A reversing valve switches the direction of flow, which is how the same machine heats in winter and cools in summer. Defrost cycles periodically melt frost that builds up on the outdoor coil in cold, damp weather. Understanding the cycle helps explain both the efficiency advantage and the cold-weather limits of the technology.

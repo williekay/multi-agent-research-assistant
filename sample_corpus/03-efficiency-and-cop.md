@@ -1,0 +1,3 @@
+# Efficiency and coefficient of performance
+
+Coefficient of performance, or COP, measures heat delivered divided by electricity consumed. A COP above one means the system delivers more heat than the electrical energy it uses, which is the central efficiency benefit of a heat pump. COP falls as outdoor temperature drops, because the machine must work harder to lift heat across a larger temperature difference. Seasonal performance ratings average efficiency across a heating season rather than a single test point. Good sizing and low-temperature heat distribution, such as large radiators or floor heating, improve real-world efficiency. Efficiency results therefore depend as much on the building and installation as on the equipment rating.

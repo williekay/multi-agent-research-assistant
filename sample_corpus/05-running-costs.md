@@ -1,0 +1,3 @@
+# Running costs and energy bills
+
+Running cost depends on the price of electricity relative to the fuel being replaced. Where electricity is expensive and natural gas is cheap, a heat pump may not save money on bills even though it uses less energy. Where oil or propane heating is replaced, savings are more likely because those fuels cost more per unit of heat. Time-of-use electricity pricing rewards systems that can preheat a building before peak periods. Better insulation reduces heat loss and improves the economics of any heating system. A careful estimate compares seasonal efficiency, local energy prices, and the existing system rather than assuming savings.

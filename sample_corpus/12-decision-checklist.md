@@ -1,0 +1,3 @@
+# A decision checklist for homeowners
+
+Start by improving insulation and sealing obvious air leaks, because a smaller heat load means smaller equipment. Get a heat-loss calculation and at least two installation quotes with the same scope. Check cold-weather performance data for your region rather than relying on a headline rating. Estimate running costs using your actual electricity and fuel prices. Confirm electrical panel capacity and whether backup heat is included in the quote. Ask about warranty terms, maintenance requirements, and who services the equipment locally. Planning these steps in order reduces the risk of an expensive, poorly performing installation.

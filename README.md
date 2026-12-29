@@ -201,6 +201,8 @@ curl -s localhost:8002/health
 docker compose up --build                   # non-root, healthchecked
 ```
 
+Docker build and run verified Dec 29, 2026: image `williekay/multi-agent-research-assistant:local` built from this Dockerfile and the container health endpoint returned 200.
+
 Endpoints: `GET /health`, `GET /metrics`, `POST /jobs`, `GET /jobs?status=&q=&limit=&offset=`, `GET /jobs/{id}`, `POST /jobs/{id}/resume`, and more
 in [docs/api.md](docs/api.md). Architecture notes:
 [docs/architecture.md](docs/architecture.md). Config is env/JSON

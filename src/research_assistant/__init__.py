@@ -8,4 +8,4 @@ exactly where it stopped instead of starting over.
 from .orchestrator import Orchestrator, SimulatedCrash
 
 __all__ = ["Orchestrator", "SimulatedCrash"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

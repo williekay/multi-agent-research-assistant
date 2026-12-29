@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      RESEARCH_HOST: "0.0.0.0"
+      RESEARCH_PORT: "8002"
+      RESEARCH_DB_PATH: "/app/data/history.db"
+    volumes:
+      - app-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  app-data:

@@ -10,6 +10,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -41,6 +43,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     status = sub.add_parser("status", help="show checkpoint step status")
     status.add_argument("--state", default="runs/job/state.json")
+
+    serve_cmd = sub.add_parser("serve", help="serve the HTTP JSON API")
+    serve_cmd.add_argument("--host", default=None)
+    serve_cmd.add_argument("--port", type=int, default=None)
+
+    jobs = sub.add_parser("jobs", help="list registered jobs from SQLite")
+    jobs.add_argument("--status", default=None)
+    jobs.add_argument("--q", default=None)
+    jobs.add_argument("--limit", type=int, default=20)
+    jobs.add_argument("--offset", type=int, default=0)
+
+    sub.add_parser("seed", help="run one synthetic demo job over the sample corpus")
     return parser
 
 
@@ -56,8 +70,37 @@ def _print_summary(state: dict, report_path: str | None) -> None:
         print(f"report: {report_path}")
 
 
+def _service():
+    from .config import Settings
+    from .service import ResearchService
+    from .storage import HistoryRepository
+    settings = Settings.from_env()
+    corpus = os.environ.get("RESEARCH_CORPUS", "sample_corpus")
+    if not Path(corpus).is_dir():
+        alt = Path(__file__).resolve().parents[2] / "sample_corpus"
+        corpus = str(alt) if alt.is_dir() else corpus
+    service = ResearchService(HistoryRepository(settings.db_path),
+                              jobs_dir=os.environ.get("RESEARCH_JOBS_DIR", "runs/jobs"),
+                              default_corpus=corpus)
+    return service, settings
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command in ("serve", "jobs", "seed"):
+        service, settings = _service()
+        if args.command == "serve":
+            from .api import serve
+            from .logging_setup import configure_logging
+            configure_logging(settings.log_level)
+            serve(service, args.host or settings.host, args.port or settings.port)
+            return 0
+        if args.command == "seed":
+            print(json.dumps(service.seed_demo(), indent=2))
+            return 0
+        print(json.dumps(service.list_jobs(status=args.status, query=args.q,
+                                           limit=args.limit, offset=args.offset), indent=2))
+        return 0
     orchestrator = Orchestrator(
         state_path=args.state,
         report_path=getattr(args, "report", "runs/job/report.md"),

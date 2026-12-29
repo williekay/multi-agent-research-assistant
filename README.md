@@ -173,8 +173,56 @@ Measured locally, Python 3.12, sample corpus of 12 documents:
 python -m unittest discover -s tests -v
 ```
 
-16 tests cover planner decomposition, cited findings, report citations, checkpoint save/load, retry and backoff behaviour, failure injection plus resume end to end, resume of a completed job re-executing nothing, and transient step failure recovery. CI runs them on Python 3.11 and 3.12, plus the demo.
+34 tests cover the original 16 areas plus the service/API layer: job registry, list/filter/paginate, crash/resume over HTTP, finding search, storage and config. Original coverage: planner decomposition, cited findings, report citations, checkpoint save/load, retry and backoff behaviour, failure injection plus resume end to end, resume of a completed job re-executing nothing, and transient step failure recovery. CI runs them on Python 3.11 and 3.12, plus the demo.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Service layer, API and history (deepened 2026-12-29)
+
+I deepened this from a core-plus-CLI project into a layered service,
+without changing the core behaviour above:
+
+```mermaid
+flowchart TD
+    CLI[CLI] --> SVC[service.py]
+    API[api.py HTTP JSON] --> SVC
+    SVC --> CORE[core engine]
+    SVC --> DB[(SQLite history)]
+```
+
+Quickstart:
+
+```bash
+make test                                   # 34 tests
+PYTHONPATH=src python3 -m research_assistant serve --port 8002
+curl -s localhost:8002/health
+docker compose up --build                   # non-root, healthchecked
+```
+
+Endpoints: `GET /health`, `GET /metrics`, `POST /jobs`, `GET /jobs?status=&q=&limit=&offset=`, `GET /jobs/{id}`, `POST /jobs/{id}/resume`, and more
+in [docs/api.md](docs/api.md). Architecture notes:
+[docs/architecture.md](docs/architecture.md). Config is env/JSON
+(`RESEARCH_*`, see `.env.example`); logs are structured JSON;
+errors are typed with stable codes.
+
+Real output from my re-run:
+
+```text
+crashed  [('plan','complete',1), ('research:1','complete',1), ('research:2','failed',1)]
+complete [('plan',1), ('research:1',1), ('research:2',2), ('research:3',1), ('research:4',1), ('write',1)]
+```
+
+Measured: Re-ran 2026-12-29: crash-and-resume demo passes with 0 completed steps re-executed (wall time 0.26s on my machine); the registry demo job over the 12-document synthetic sample corpus completes all 6 steps. The corpus is sample material, not live research.
+
+Design decisions and tradeoffs: The checkpoint JSON stays the source of truth for one job; SQLite is only the registry/index over many jobs, so a crashed job can still be resumed from its file alone. Registry rows are append-only and the latest row wins, which gives me an audit trail for free. Jobs run synchronously in the request: honest for an extractive local pipeline, wrong for a paid LLM backend, and the roadmap says so.
+
+Honest limitations: Synchronous job execution (no queue/worker); one writer per checkpoint; extractive provider only; URL fetching is plain urllib with no readability extraction; no API auth.
+
+Roadmap:
+
+- Background worker queue with job cancellation
+- LLM provider with per-step token/cost recording
+- Parallel research steps with a locking store
+- Report diff between two runs of one question

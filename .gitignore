@@ -9,3 +9,6 @@ build/
 runs/
 *.tmp
 .DS_Store
+data/
+*.db
+.env
